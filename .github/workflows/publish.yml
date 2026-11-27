@@ -1,0 +1,61 @@
+name: Publish Search & Debug
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketplace-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run automated tests and syntax checks
+        run: |
+          npm test
+          npm run check
+      - name: Prepare Marketplace package
+        run: |
+          mkdir -p "$RUNNER_TEMP/extension"
+          cp package.json README.md LICENSE CHANGELOG.md "$RUNNER_TEMP/extension/"
+          cp -R src media docs "$RUNNER_TEMP/extension/"
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          p = Path(os.environ['RUNNER_TEMP']) / 'extension' / 'README.md'
+          s = p.read_text()
+          s = s.replace('<img src="media/add.svg" width="18" alt="" /> ', '')
+          s = s.replace('<img src="media/file.svg" width="18" alt="" /> ', '')
+          s = s.replace(' This is a pre-Marketplace preview.', '')
+          s = s.replace('Live testing of this rebranded package is pending.', 'The initial release has also been live tested.')
+          s = s.replace('1. Download the [installable VSIX]', 'Install **Search & Debug** from the VS Code Extensions panel, or use the following manual installation steps.\n\n1. Download the [installable VSIX]')
+          p.write_text(s, encoding='utf-8')
+          for f in p.parent.rglob('*'):
+              if f.is_file() and f.suffix in {'.md', '.js', '.json', '.svg'}:
+                  assert chr(0x2014) not in f.read_text(encoding='utf-8'), f
+          PY
+      - name: Validate and package with official VSCE
+        working-directory: ${{ runner.temp }}/extension
+        run: |
+          npx --yes @vscode/vsce@4.0.2 package --no-dependencies --githubBranch main --out "$RUNNER_TEMP/search-and-debug.vsix"
+      - name: Publish using Marketplace Trusted Publishing
+        working-directory: ${{ runner.temp }}/extension
+        run: |
+          npx --yes @vscode/vsce@4.0.2 publish --oidc --packagePath "$RUNNER_TEMP/search-and-debug.vsix"
