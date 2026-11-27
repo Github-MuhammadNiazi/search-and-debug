@@ -2,9 +2,6 @@ name: Publish Search & Debug
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/publish.yml']
 
 permissions:
   contents: read
@@ -45,7 +42,6 @@ jobs:
           s = s.replace('<img src="media/file.svg" width="18" alt="" /> ', '')
           s = s.replace(' This is a pre-Marketplace preview.', '')
           s = s.replace('Live testing of this rebranded package is pending.', 'The initial release has also been live tested.')
-          s = s.replace('1. Download the [installable VSIX]', 'Install **Search & Debug** from the VS Code Extensions panel, or use the following manual installation steps.\n\n1. Download the [installable VSIX]')
           p.write_text(s, encoding='utf-8')
           for f in p.parent.rglob('*'):
               if f.is_file() and f.suffix in {'.md', '.js', '.json', '.svg'}:
