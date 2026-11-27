@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start"><strong>Install extension</strong></a> &nbsp; | &nbsp;
+  <a href="https://marketplace.visualstudio.com/items?itemName=github-muhammadniazi.search-and-debug"><strong>Install from Marketplace</strong></a> &nbsp; | &nbsp;
   <a href="#see-it-in-action">See it in action</a> &nbsp; | &nbsp;
   <a href="#downloads">Downloads</a> &nbsp; | &nbsp;
   <a href="#development">Build from source</a>
@@ -51,7 +51,15 @@ Select a file heading (or a result inside that file), then click the red file br
 
 ## Quick start
 
-**Requirements:** VS Code 1.95 or newer (declared minimum), and a local workspace containing saved text files. This is a pre-Marketplace preview.
+**Requirements:** VS Code 1.95 or newer (declared minimum), and a local workspace containing saved text files.
+
+Install [**Search & Debug from the VS Code Marketplace**](https://marketplace.visualstudio.com/items?itemName=github-muhammadniazi.search-and-debug), or search for `Search & Debug` in the VS Code Extensions panel. You can also install directly from a terminal:
+
+```sh
+code --install-extension github-muhammadniazi.search-and-debug
+```
+
+For manual installation using the GitHub VSIX:
 
 1. Download the [installable VSIX](https://github.com/Github-MuhammadNiazi/search-and-debug/raw/refs/heads/main/downloads/search-and-debug-0.1.3.vsix).
 2. Open VS Code and press `Ctrl+Shift+X` (macOS: `Cmd+Shift+X`).
@@ -113,7 +121,7 @@ The script creates the VSIX, curated source ZIP and checksums in `downloads/`. A
 - Uses internal VS Code search commands to read current results and selection. These commands and their formats may change across VS Code releases. Refresh stale search results before applying breakpoints. The debugger ultimately determines which lines can bind executable breakpoints.
 - Copy-based operations temporarily replace the system clipboard and restore its prior plain text. Rich text, images and other formats cannot be restored by the VS Code API. Avoid copy-based actions when those clipboard formats matter.
 - Undo history is session-only. Conditional, disabled and log breakpoints are not removed by undo. No telemetry, external runtime dependencies or network calls are implemented.
-- The declared VS Code version range is not a tested compatibility matrix. Automated parser and mocked command tests are included. Live testing of this rebranded package is pending.
+- The declared VS Code version range is not a tested compatibility matrix. Automated parser and mocked command tests are included. The initial release has also been live tested.
 
 ## Contributing
 
