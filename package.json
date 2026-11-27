@@ -1,0 +1,128 @@
+{
+  "name": "search-and-debug",
+  "displayName": "Search & Debug",
+  "description": "Turn native VS Code search results into line breakpoints in one click.",
+  "version": "0.1.3",
+  "publisher": "github-muhammadniazi",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [],
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/extension.js && node --check src/results.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "searchBreakpoints.addAll",
+        "title": "Add Breakpoints to All Search Results",
+        "category": "Search & Debug",
+        "icon": {
+          "light": "media/add.svg",
+          "dark": "media/add.svg"
+        },
+        "enablement": "searchViewletVisible && hasSearchResult && !aiResultsRequested"
+      },
+      {
+        "command": "searchBreakpoints.addFile",
+        "title": "Add Breakpoints to Selected File Results",
+        "category": "Search & Debug",
+        "enablement": "searchViewletVisible && hasSearchResult && !aiResultsRequested",
+        "icon": {
+          "light": "media/file.svg",
+          "dark": "media/file.svg"
+        }
+      },
+      {
+        "command": "searchBreakpoints.undo",
+        "title": "Undo Last Breakpoint Batch",
+        "category": "Search & Debug",
+        "enablement": "searchBreakpoints.canUndo"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "searchBreakpoints.addAll",
+          "when": "view == workbench.view.search",
+          "group": "navigation@5"
+        },
+        {
+          "command": "searchBreakpoints.addFile",
+          "when": "view == workbench.view.search",
+          "group": "navigation@6"
+        },
+        {
+          "command": "searchBreakpoints.undo",
+          "when": "view == workbench.view.search && searchBreakpoints.canUndo",
+          "group": "searchBreakpoints@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "searchBreakpoints.addAll",
+          "when": "searchViewletVisible && hasSearchResult && !aiResultsRequested"
+        },
+        {
+          "command": "searchBreakpoints.addFile",
+          "when": "searchViewletVisible && hasSearchResult && !aiResultsRequested"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "searchBreakpoints.addAll",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b",
+        "when": "searchViewletFocus && hasSearchResult && !aiResultsRequested"
+      },
+      {
+        "command": "searchBreakpoints.addFile",
+        "key": "ctrl+shift+alt+b",
+        "mac": "cmd+shift+alt+b",
+        "when": "searchViewletFocus && fileMatchOrMatchFocus && !folderMatchFocus && !aiResultsRequested"
+      },
+      {
+        "command": "searchBreakpoints.undo",
+        "key": "ctrl+alt+u",
+        "mac": "cmd+alt+u",
+        "when": "searchBreakpoints.canUndo"
+      }
+    ]
+  },
+  "author": {
+    "name": "Muhammad Niazi",
+    "url": "https://github.com/Github-MuhammadNiazi"
+  },
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Github-MuhammadNiazi/search-and-debug.git"
+  },
+  "homepage": "https://github.com/Github-MuhammadNiazi/search-and-debug",
+  "bugs": {
+    "url": "https://github.com/Github-MuhammadNiazi/search-and-debug/issues"
+  },
+  "keywords": [
+    "breakpoints",
+    "debugging",
+    "search",
+    "developer tools"
+  ]
+}

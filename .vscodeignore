@@ -1,0 +1,6 @@
+.vscode/**
+test/**
+scripts/**
+downloads/**
+.gitignore
+.vscodeignore
